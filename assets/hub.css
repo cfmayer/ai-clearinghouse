@@ -40,3 +40,9 @@
 .g-page{max-width:100%;overflow-wrap:anywhere}
 @media (max-width:700px){.sgrid{grid-template-columns:1fr}.hero.hub h1{font-size:2rem}.g-proscons{grid-template-columns:1fr}.top nav a.hide-s{display:none}}
 .gwide{max-width:980px}
+
+.creditbox{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:.6rem 1rem;margin:1rem 0}
+.creditbox p{margin:.15rem 0}.creditbox .orig{font-weight:600}.creditbox .comp{color:var(--muted);font-size:.92rem}
+.creditbox.small{background:none;border:0;border-left:3px solid var(--accent-soft);border-radius:0;padding:.1rem 0 .1rem .7rem;margin:.5rem 0 .2rem;font-size:.88rem}
+.creditline{margin:.4rem 0 0}
+ul.g-lessons{padding-left:1.2rem}ul.g-lessons li{margin:.45rem 0}

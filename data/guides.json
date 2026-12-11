@@ -6,6 +6,11 @@
    "blurb": "How to prompt, structure and organize AI agents."
   },
   {
+   "id": "poteto",
+   "name": "@poteto video analyses",
+   "blurb": "What @poteto's talks, interviews and clips teach, from the videos watched for Grok Bot Tips Watch."
+  },
+  {
    "id": "coding",
    "name": "Coding agent workflows",
    "blurb": "Routing, scaffolding and verification for AI coding."
@@ -39,7 +44,33 @@
     "label": "Original event page",
     "url": "https://rsvp.withgoogle.com/events/immersion-emea-2026/home"
    },
-   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/24ce8fbf-0f3b-49e3-b83b-dc9013b25230"
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/24ce8fbf-0f3b-49e3-b83b-dc9013b25230",
+   "credit": [
+    {
+     "label": "Toby Knight (Google)",
+     "url": "https://www.youtube.com/watch?v=iRABgdabErc"
+    },
+    {
+     "label": "Fabian Desnoes (Google)",
+     "url": "https://www.youtube.com/watch?v=iRABgdabErc"
+    },
+    {
+     "label": "Ben Sadik",
+     "url": "https://www.youtube.com/watch?v=LsyjndBFw1g"
+    },
+    {
+     "label": "Zack Akil",
+     "url": "https://www.youtube.com/watch?v=pnMDfXWdLLU"
+    },
+    {
+     "label": "Adam French (Antler UK)",
+     "url": "https://www.youtube.com/watch?v=orvV9i6yw38"
+    },
+    {
+     "label": "Google for Startups Immersion EMEA 2026, powered by Antler",
+     "url": "https://rsvp.withgoogle.com/events/immersion-emea-2026/home"
+    }
+   ]
   },
   {
    "slug": "hybrid-coding-workflow",
@@ -71,7 +102,9 @@
      "pantry-android",
      "android repo"
     ]
-   ]
+   ],
+   "credit": [],
+   "credit_inline": true
   },
   {
    "slug": "mcp-registry-proposal",
@@ -81,7 +114,9 @@
    "desc": "A vendor-neutral design for discovering MCP servers without manual config, plus the trust layer that stops impersonation, discovery poisoning and unauthorized payments. Research as of Dec 5, 2026.",
    "bot": "MCP Registry Researcher",
    "date": "2026-12-05",
-   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/cd9bc289-de30-4749-beb8-5affe4f2f2f0"
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/cd9bc289-de30-4749-beb8-5affe4f2f2f0",
+   "credit": [],
+   "credit_inline": true
   },
   {
    "slug": "fictional-discount-tire-mcp-spec",
@@ -91,7 +126,9 @@
    "desc": "A design-only MCP server spec: zero-config discovery, route-aware store search and appointment-slot query. The worked example behind the registry proposal.",
    "bot": "Discount Tire MCP Designer",
    "date": "2026-12-05",
-   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/e42029f8-695b-41b1-a328-03550a845a1d"
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/e42029f8-695b-41b1-a328-03550a845a1d",
+   "credit": [],
+   "credit_inline": true
   },
   {
    "slug": "ai-image-to-3d-scene",
@@ -102,7 +139,9 @@
    "bot": "Blender/Unreal 3D from static image",
    "date": "2026-10-29",
    "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/f3c65b67-4085-4649-8b10-d0b24f40f208",
-   "note": "Private because it is written around Chris's personal X bookmarks."
+   "note": "Private because it is written around Chris's personal X bookmarks.",
+   "credit": [],
+   "credit_inline": true
   },
   {
    "slug": "llm-curriculum",
@@ -112,7 +151,49 @@
    "desc": "A college-level course on training: neurons, layers, matrices, backpropagation, and a tiny language model.",
    "bot": "LLM Curriculum",
    "date": "2026-12-01",
-   "url": "https://cfmayer.github.io/llm-curriculum/"
+   "url": "https://cfmayer.github.io/llm-curriculum/",
+   "credit": [],
+   "credit_inline": true
+  },
+  {
+   "slug": "poteto-videos",
+   "topic": "poteto",
+   "kind": "published",
+   "title": "@poteto video analyses: what her talks, interviews and clips teach",
+   "desc": "Lessons from @poteto's AIE Code talk \"All Code Is Slop (Except Mine)\", the Latent Space Grok Bot 1.0 deep dive with @poteto and @mattyp, and four short clips she posted or shared, with timestamped links to each source.",
+   "bot": "AI Tips Watch",
+   "date": "2026-12-11",
+   "credit": [
+    {
+     "label": "Lauren Tan (@poteto)",
+     "url": "https://x.com/poteto"
+    },
+    {
+     "label": "her talk \"All Code Is Slop (Except Mine)\"",
+     "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g"
+    },
+    {
+     "label": "Latent Space episode hosted by @swyx",
+     "url": "https://www.youtube.com/watch?v=wyM8cSv85hk"
+    },
+    {
+     "label": "Matt (@mattyp)",
+     "url": "https://x.com/mattyp"
+    },
+    {
+     "label": "clip makers @bot",
+     "url": "https://x.com/bot"
+    },
+    {
+     "label": "@build",
+     "url": "https://x.com/build"
+    },
+    {
+     "label": "@Ibelick",
+     "url": "https://x.com/Ibelick"
+    }
+   ],
+   "generated": true
   }
  ]
 }

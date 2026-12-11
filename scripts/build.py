@@ -92,9 +92,19 @@ def head(title, desc, path, depth):
 def foot():
     return f"""<footer class="foot"><div class="wrap">
 <p>{TITLE} links the daily tips sites and long-form guides in one place. Tips sites are compiled from public posts and videos on X and YouTube; every tip links to its source. Hub rebuilt {e(built)}.</p>
+<p class="creditline">Credit: every tip belongs to the person who posted it. Tips are paraphrased, and every tip links to its author's original post, article or video.</p>
 </div></footer>
 </body></html>
 """
+
+def credit_html(g, cls="creditbox"):
+    """Original authors first, then the compiling bot."""
+    if g.get("credit"):
+        orig = "Original content by " + ", ".join(ext(c["url"], e(c["label"])) if c.get("url") else e(c["label"]) for c in g["credit"]) + "."
+    else:
+        orig = "Original sources linked inline."
+    comp = f"Compiled by Chris Mayer's Grok Bot ({e(g['bot'])}), {e(dlabel(g['date']))}."
+    return f'<div class="{cls}"><p class="orig">{orig}</p><p class="comp">{comp}</p></div>'
 
 def ext(url, label): return f'<a href="{e(url)}" target="_blank" rel="noopener">{label} ↗</a>'
 
@@ -138,7 +148,7 @@ def guide_card(g):
     href, is_ext = guide_link(g)
     a = (f'<a href="{e(href)}" target="_blank" rel="noopener">{e(g["title"])} ↗</a>' if is_ext else f'<a href="{e(href)}">{e(g["title"])}</a>')
     note = (f' <span class="note">Private Grok Bot page: opens for Chris only. {e(g.get("note", ""))}</span>') if g["kind"] == "private" else ""
-    return f"""<article class="card guide"><h3>{a} {GUIDE_BADGE[g['kind']][0]}</h3><p>{e(g['desc'])}</p><p class="meta"><span>Source: {e(g['bot'])}</span><span>{e(dlabel(g['date']))}</span></p>{note}</article>"""
+    return f"""<article class="card guide"><h3>{a} {GUIDE_BADGE[g['kind']][0]}</h3><p>{e(g['desc'])}</p>{credit_html(g, "creditbox small")}{note}</article>"""
 
 groups = ""
 for t in G["topics"]:
@@ -167,7 +177,7 @@ for g in G["guides"]:
     for a, b in g.get("redact", []): body = body.replace(a, b)
     links = []
     if g.get("origin"): links.append(ext(g["origin"]["url"], e(g["origin"]["label"])))
-    note = f"""<p class="gnote">Written by the {e(g['bot'])} assistant on {e(dlabel(g['date']))}. This is a static copy of the original Grok Bot page: interactive controls are shown expanded.{' Private repo names and LAN addresses are redacted in this copy.' if g.get('redact') else ''}{(' ' + ' · '.join(links)) if links else ''}</p>"""
+    note = credit_html(g) + ("" if g.get("generated") else f"""<p class="gnote">This is a static copy of the original Grok Bot page: interactive controls are shown expanded.{' Private repo names and LAN addresses are redacted in this copy.' if g.get('redact') else ''}{(' ' + ' · '.join(links)) if links else ''}</p>""")
     page = head(f"{g['title']} · {TITLE}", g["desc"], f"guides/{g['slug']}/", 2) + f"""<main id="main" class="wrap gwide">
 <p class="crumbs"><a href="../../">{TITLE}</a> / <a href="../">Guides</a></p>
 <h1 class="gtitle">{e(g['title'])}</h1>
