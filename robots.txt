@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cfmayer.github.io/ai-clearinghouse/sitemap.xml

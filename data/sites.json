@@ -1,0 +1,30 @@
+[
+ {
+  "key": "grok",
+  "name": "Grok Bot Tips Watch",
+  "url": "https://cfmayer.github.io/ai-tips-watch/",
+  "dir": "/workspace/deploy/ai-tips-watch",
+  "scope": "Grok Bot, Cursor, agent skills, prompting and AI coding workflows."
+ },
+ {
+  "key": "claude",
+  "name": "Claude Tips Watch",
+  "url": "https://cfmayer.github.io/claude-tips-watch/",
+  "dir": "/workspace/deploy/claude-tips-watch",
+  "scope": "Claude Code, skills and subagents, Projects, Claude apps and the Claude API."
+ },
+ {
+  "key": "chatgpt",
+  "name": "ChatGPT Tips Watch",
+  "url": "https://cfmayer.github.io/chatgpt-tips-watch/",
+  "dir": "/workspace/deploy/chatgpt-tips-watch",
+  "scope": "Codex, ChatGPT features, dots, OpenAI models and the OpenAI API."
+ },
+ {
+  "key": "gemini",
+  "name": "Gemini Tips Watch",
+  "url": "https://cfmayer.github.io/gemini-tips-watch/",
+  "dir": "/workspace/deploy/gemini-tips-watch",
+  "scope": "Google Gemini, Gemini CLI, AI Studio and the Gemini API."
+ }
+]

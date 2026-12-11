@@ -1,0 +1,118 @@
+{
+ "topics": [
+  {
+   "id": "agents",
+   "name": "Agent architecture & prompting",
+   "blurb": "How to prompt, structure and organize AI agents."
+  },
+  {
+   "id": "coding",
+   "name": "Coding agent workflows",
+   "blurb": "Routing, scaffolding and verification for AI coding."
+  },
+  {
+   "id": "mcp",
+   "name": "MCP & agent protocols",
+   "blurb": "Designing and trusting MCP servers and registries."
+  },
+  {
+   "id": "creative",
+   "name": "AI-assisted 3D & creative tools",
+   "blurb": "Pipelines built from what creators on X recommend."
+  },
+  {
+   "id": "learning",
+   "name": "Learning how LLMs work",
+   "blurb": "Background courses on how language models train."
+  }
+ ],
+ "guides": [
+  {
+   "slug": "google-immersion-emea-2026",
+   "topic": "agents",
+   "kind": "published",
+   "title": "Google for Startups Immersion EMEA 2026: prompting and AI agent architecture guide",
+   "desc": "Point-by-point notes from four on-demand sessions (5 h 50 min): spec-first prompting, building agents with Gemini and ADK, serverless deployment, and VC math, with timestamped links into each video.",
+   "bot": "Google AI Agent Arch Guide",
+   "date": "2026-12-07",
+   "origin": {
+    "label": "Original event page",
+    "url": "https://rsvp.withgoogle.com/events/immersion-emea-2026/home"
+   },
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/24ce8fbf-0f3b-49e3-b83b-dc9013b25230"
+  },
+  {
+   "slug": "hybrid-coding-workflow",
+   "topic": "coding",
+   "kind": "published",
+   "title": "Hybrid Coding Workflow",
+   "desc": "Frontier models plan; open-weight models build and iterate against compiler, lint and tests. Routing rules, fine-tuning on your repos, scaffolding, prompts, escalation triggers and metrics.",
+   "bot": "Hybrid Coding Router",
+   "date": "2026-11-29",
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/430018ee-2eea-4a55-a1ed-a65ed5db753b",
+   "redact": [
+    [
+     "10.0.2.10",
+     "<homelab-ip>"
+    ],
+    [
+     "cfmayer/pantry-android",
+     "<android-repo>"
+    ],
+    [
+     "cfmayer/pantry-backend",
+     "<backend-repo>"
+    ],
+    [
+     "pantry-backend",
+     "backend repo"
+    ],
+    [
+     "pantry-android",
+     "android repo"
+    ]
+   ]
+  },
+  {
+   "slug": "mcp-registry-proposal",
+   "topic": "mcp",
+   "kind": "published",
+   "title": "MCP Registry: Architecture, Trust & Abuse-Prevention Proposal",
+   "desc": "A vendor-neutral design for discovering MCP servers without manual config, plus the trust layer that stops impersonation, discovery poisoning and unauthorized payments. Research as of Dec 5, 2026.",
+   "bot": "MCP Registry Researcher",
+   "date": "2026-12-05",
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/cd9bc289-de30-4749-beb8-5affe4f2f2f0"
+  },
+  {
+   "slug": "fictional-discount-tire-mcp-spec",
+   "topic": "mcp",
+   "kind": "private",
+   "title": "Fictional Discount Tire MCP Spec",
+   "desc": "A design-only MCP server spec: zero-config discovery, route-aware store search and appointment-slot query. The worked example behind the registry proposal.",
+   "bot": "Discount Tire MCP Designer",
+   "date": "2026-12-05",
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/e42029f8-695b-41b1-a328-03550a845a1d"
+  },
+  {
+   "slug": "ai-image-to-3d-scene",
+   "topic": "creative",
+   "kind": "private",
+   "title": "Static AI image to playable 3D scene: what X recommends",
+   "desc": "What creators on X use to turn one AI image into a walkable Blender or Unreal scene: four routes, tool tables, and verbatim prompts, each tied to its X post. Research as of Oct 29, 2026.",
+   "bot": "Blender/Unreal 3D from static image",
+   "date": "2026-10-29",
+   "canvas": "https://cursor.com/canvas/store-43c4b07b-6e5a-491c-a43b-790eaf3fa872/f3c65b67-4085-4649-8b10-d0b24f40f208",
+   "note": "Private because it is written around Chris's personal X bookmarks."
+  },
+  {
+   "slug": "llm-curriculum",
+   "topic": "learning",
+   "kind": "public",
+   "title": "How language models learn",
+   "desc": "A college-level course on training: neurons, layers, matrices, backpropagation, and a tiny language model.",
+   "bot": "LLM Curriculum",
+   "date": "2026-12-01",
+   "url": "https://cfmayer.github.io/llm-curriculum/"
+  }
+ ]
+}
