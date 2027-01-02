@@ -1,0 +1,623 @@
+<style>
+.g5-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font-size:.9rem;color:var(--muted);margin:.4rem 0 1rem}
+.g5-meta strong{color:var(--fg)}
+.g5-takeaways{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:.9rem 1.1rem;margin:1rem 0 1.4rem}
+.g5-takeaways h2{margin:0 0 .5rem;font-size:1.15rem}
+.g5-takeaways ul{margin:0;padding-left:1.2rem}
+.g5-takeaways li{margin:.35rem 0}
+.g5-toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 0;border-bottom:1px solid var(--line);margin:1rem 0 1.2rem}
+.g5-searchrow{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.g5-search{flex:1;min-width:220px;padding:.55rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
+.g5-clear{padding:.5rem .8rem;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);cursor:pointer;font:inherit}
+.g5-clear:hover{border-color:var(--accent)}
+.g5-count{font-size:.86rem;color:var(--muted);margin-left:auto}
+.g5-pills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+.g5-pill{display:inline-block;padding:.25rem .65rem;border:1px solid var(--line);border-radius:999px;font-size:.84rem;color:var(--fg);background:var(--card);text-decoration:none;cursor:pointer}
+.g5-pill:hover,.g5-pill.active{background:var(--accent);color:#fff;border-color:var(--accent);text-decoration:none}
+[data-theme=dark] .g5-pill.active{color:#111318}
+.g5-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin:.75rem 0}
+.g5-card-head{display:flex;flex-wrap:wrap;gap:.3rem .85rem;align-items:baseline;font-size:.88rem;border-bottom:1px solid var(--line);padding-bottom:.45rem;margin-bottom:.55rem}
+.g5-author a{font-weight:700;color:var(--fg)}
+.g5-date{color:var(--muted)}
+.g5-src{margin-left:auto;color:var(--muted)}
+.g5-tips{margin:.2rem 0 0}
+.g5-tips pre.g-code{margin:.45rem 0 .2rem;white-space:pre-wrap}
+.g5-empty{display:none;padding:1.2rem;border:1px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center;margin:1rem 0}
+@media (max-width:700px){.g5-src{margin-left:0;width:100%}}
+</style>
+<div class="g-page">
+<p class="g-summary">A practical field guide to <strong>Grok 5</strong> (launched in beta Dec 31, 2026) compiled from hands-on posts, benchmark threads, official SpaceXSI notes, and open-sourced multi-agent repos posted on X between Dec 31, 2026 and Jan 2, 2027. Beta-access chatter and pure hype are excluded; every tip links directly to its author and source.</p>
+<div class="g5-meta">
+  <span><strong>Last updated:</strong> Jan 2, 2027</span>
+  <span><strong>51</strong> tips</span>
+  <span><strong>38</strong> source cards</span>
+  <span><strong>24</strong> authors</span>
+  <span><strong>8</strong> topics</span>
+</div>
+
+<section class="g5-takeaways" aria-label="Top takeaways">
+  <h2>Top takeaways</h2>
+  <ul>
+    <li><strong>Default to Medium, escalate to High, save Max for 3D/games or hard terminal/reasoning work.</strong> High matches Max's 60 Intelligence Index score in half the time (5 min vs 10 min) and at 57% lower cost ($2.98 vs $6.97/task). In Grok Build Projects, run the coordinator on Low/Medium and workers on High.</li>
+    <li><strong>Reset or compact API sessions before 256K tokens.</strong> Beta API pricing is 50% off ($1/M input, $3/M output, $0.10/M cached), but reaching 256K tokens doubles the bill for every token in that request.</li>
+    <li><strong>Push Grok 5 past its first working solution.</strong> Pair root-cause and hardware-limit prompts with explicit instructions to keep iterating — it can stop early when remaining gains require invasive restructuring.</li>
+    <li><strong>Use hill-climbing loops and blind votes for big builds.</strong> The strongest multi-agent results split systems across parallel agents behind feature switches, evaluate with fresh critics or shuffled blind votes, and keep a shared <code>taste.md</code>.</li>
+    <li><strong>Watch the Max-effort accuracy tradeoff.</strong> Max cuts AA-Omniscience hallucinations to 6% (vs 23% at Low), but abstains more often, lowering raw Accuracy from 55% to 49%.</li>
+  </ul>
+</section>
+
+<div class="g5-toolbar" role="search">
+  <div class="g5-searchrow">
+    <input id="g5-q" class="g5-search" type="search" placeholder="Filter tips, prompts, authors, benchmarks… (press /)" aria-label="Filter Grok 5 tips">
+    <button id="g5-clear" class="g5-clear" type="button">Clear</button>
+    <span id="g5-count" class="g5-count">Showing all 51 tips</span>
+  </div>
+  <div class="g5-pills" id="g5-pills">
+    <a class="g5-pill active" href="#all" data-topic="all">All topics</a>
+    <a class="g5-pill" href="#effort-speed-cost" data-topic="effort-speed-cost">Effort levels, speed &amp; cost</a><a class="g5-pill" href="#perf-prompts" data-topic="perf-prompts">Performance &amp; optimization prompts</a><a class="g5-pill" href="#coding-agents" data-topic="coding-agents">Multi-agent &amp; Grok Build workflows</a><a class="g5-pill" href="#prompting-multimodal" data-topic="prompting-multimodal">Prompting patterns &amp; multimodal inputs</a><a class="g5-pill" href="#engineering-policy" data-topic="engineering-policy">Engineering strengths &amp; usage terms</a><a class="g5-pill" href="#examples-demos" data-topic="examples-demos">Example builds, 3D worlds &amp; demos</a><a class="g5-pill" href="#comparisons" data-topic="comparisons">Comparisons &amp; model routing</a><a class="g5-pill" href="#gotchas-limits" data-topic="gotchas-limits">Gotchas &amp; limits</a>
+  </div>
+</div>
+
+<div id="g5-empty" class="g5-empty">No tips match that filter. Try clearing the search or switching back to All topics.</div>
+
+<section class="g5-topic" id="effort-speed-cost" data-topic="effort-speed-cost">
+  <h2>Effort levels, speed &amp; cost</h2>
+  <p class="g-detail">How to choose between Low, Medium, High, and Max effort, and how API pricing behaves as context grows.</p>
+<div class="g5-sub">
+  <h3>Routing effort by task</h3>
+<article class="g5-card" data-topic="effort-speed-cost">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/fatih" target="_blank" rel="noopener">@fatih ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://x.com/fatih/status/2139117109619687786" target="_blank" rel="noopener">Grok 5 tips post ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Match effort level to task class.</strong> Use <strong>Medium</strong> for everyday coding, <strong>High</strong> for complex, hard problems, and <strong>Max</strong> for game development.</li>
+<li class="g5-tip"><strong>Split coordinator and worker effort in multi-agent setups.</strong> Set your coordinator agent's effort to <strong>Low or Medium</strong> and your worker agents' effort to <strong>High</strong> so orchestration stays fast while implementation gets full reasoning.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="effort-speed-cost">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/poteto/status/2139152560208703686" target="_blank" rel="noopener">Effort routing reply ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Default to Medium and let the coordinator escalate.</strong> Default to <strong>Medium</strong>, switch to <strong>High</strong> only for hard tasks, and reserve <strong>Max</strong> when you need maximum power (such as photorealistic 3D scenes). In Grok Build Projects, instruct your coordinator to apply this same routing rule when dispatching agents.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="effort-speed-cost">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/EvanLuthra" target="_blank" rel="noopener">@EvanLuthra ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/EvanLuthra/status/2139333782004228186" target="_blank" rel="noopener">5 Grok 5 mistakes post ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Stop leaving Max mode on by default.</strong> High hits the same 60 score as Max on the Artificial Analysis Intelligence Index while running roughly 2x faster and costing more than 50% less.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Cost &amp; latency benchmarks across effort levels</h3>
+<article class="g5-card" data-topic="effort-speed-cost">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/ArtificialAnlys" target="_blank" rel="noopener">@ArtificialAnlys ↗</a></span>
+    <span class="g5-date">Dec 31, 2026 – Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/ArtificialAnlys/status/2139211257718976925" target="_blank" rel="noopener">Effort &amp; cost-per-task thread ↗</a> · <a href="https://x.com/ArtificialAnlys/status/2139211260919226611" target="_blank" rel="noopener">Time per task ↗</a> · <a href="https://x.com/ArtificialAnlys/status/2139211264199205243" target="_blank" rel="noopener">Workload breakdown ↗</a> · <a href="https://x.com/ArtificialAnlys/status/2138740975560515709" target="_blank" rel="noopener">Grok 5 vs 4.7 ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Know the 15x cost curve from Low to Max.</strong> Low to Max spans 12 Intelligence Index points across a 15x cost-per-task range: <strong>Low → Medium</strong> adds 9 points for +$1.29/task; <strong>Medium → High</strong> adds 3 points for +$1.22/task ($2.98/task, 5 min/task); <strong>High → Max</strong> adds +$3.99/task ($6.97/task, 10 min/task) with no jump on the overall Intelligence Index (both score 60).</li>
+<li class="g5-tip"><strong>Escalate to Max only for reasoning-heavy or terminal workloads.</strong> Higher effort pays off unevenly by workload: going from Low to Max gains <strong>+25 points on HLE-Diamond</strong> and <strong>+20 points on Terminal-Bench 4.1 and Terminal-Bench-Science</strong>, but only <strong>+4 points on FrontierCode-AA 2.0</strong> and <strong>+2 points on GDP.pdf v1.1</strong>.</li>
+<li class="g5-tip"><strong>Use Low effort for fast, cheap high-throughput runs.</strong> At Low effort, Grok 5 averages <strong>1.4 minutes per task</strong> and scores <strong>48</strong> on the Intelligence Index — 9 points ahead of GPT-6.3 Astra (39, also 1.4 min/task at similar cost) and ahead of Gemini 4 Neon (at lower cost).</li>
+<li class="g5-tip"><strong>Expect 2–3x faster wall-clock times at top effort than rival frontier models.</strong> Time per task scales 7x from Low (1.4 min) to Max (10 min). Even at Max, Grok 5 finishes in <strong>10 minutes</strong> vs GPT-6.3 Astra Max (19 min), Gemini 4 Neon xhigh (22 min), and Claude Opus 5.6 Max (28 min).</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>API pricing &amp; context tiers</h3>
+<article class="g5-card" data-topic="effort-speed-cost">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/SpaceXSI" target="_blank" rel="noopener">SpaceX Super Intelligence ↗</a></span>
+    <span class="g5-date">Dec 31, 2026</span>
+    <span class="g5-src"><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Introducing Grok 5 ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Take advantage of 50% off beta API pricing and cached tokens.</strong> Standard API pricing is <strong>$2/M input, $6/M output, and $0.20/M cached tokens</strong>. During beta, API pricing is <strong>50% off</strong> ($1/M input, $3/M output, $0.10/M cached) with substantially higher usage limits. Long context (1M) is planned after beta at 3x standard price.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="effort-speed-cost">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/Joshua_WD" target="_blank" rel="noopener">@Joshua_WD ↗</a></span>
+    <span class="g5-date">Dec 31, 2026</span>
+    <span class="g5-src"><a href="https://x.com/Joshua_WD/status/2138771782634963216" target="_blank" rel="noopener">256K billing cliff note ↗</a> · <a href="https://x.com/Layton_Gott/status/2138747406497751507" target="_blank" rel="noopener">@Layton_Gott specs ↗</a> · <a href="https://x.com/EvanLuthra/status/2139333782004228186" target="_blank" rel="noopener">@EvanLuthra tip #4 ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Compact or reset API sessions before 256K tokens.</strong> Grok 5 Beta supports a <strong>576K context window</strong> and <strong>128K output limit</strong>, but once a single prompt reaches <strong>256K tokens</strong>, every token in that request bills at <strong>2x</strong>. Start a fresh session or compact history before crossing 256K.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="perf-prompts" data-topic="perf-prompts">
+  <h2>Performance &amp; optimization prompts</h2>
+  <p class="g-detail">Verbatim prompts and profiling loops that push Grok 5 past safe defaults and toward hardware limits.</p>
+<div class="g5-sub">
+  <h3>Root-cause &amp; hardware-limit prompts</h3>
+<article class="g5-card" data-topic="perf-prompts">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://x.com/poteto/status/2139142978375463208" target="_blank" rel="noopener">Favorite Grok 5 perf prompts ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Reject workarounds and fix root causes first.</strong> Tell Grok 5 explicitly not to paper over slow code with caching or arbitrary limits:<pre class="g-code"><code>Do the hard, right thing. Reject workarounds, embrace the pain, and fix root causes. Caching, timeouts, limits, caps are a crutch until the code is fast.</code></pre></li>
+<li class="g5-tip"><strong>Anchor hot-path optimization to measured hardware limits.</strong> Force iterative, benchmark-backed optimization on hot paths while keeping cold bugfixes simple:<pre class="g-code"><code>Push to the limits of physics. On hot paths and scale, never accept the first working result. Compute hardware limits in bandwidth, cycles, cores, or frame time, iterate hard until near them, and keep only measured gains. Leave cold bugfixes simple.</code></pre></li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Pushing past early stopping</h3>
+<article class="g5-card" data-topic="perf-prompts">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/elliotarledge" target="_blank" rel="noopener">@elliotarledge ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/elliotarledge/status/2139258581077918070" target="_blank" rel="noopener">KernelBench-Mega 39x writeup ↗</a> · <a href="https://x.com/elonmusk/status/2139333995527860708" target="_blank" rel="noopener">@elonmusk reply ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Let Grok 5 microbenchmark first, then push it for invasive rewrites.</strong> On KernelBench-Mega (writing a CUDA megakernel for a 4-layer Kimi-Linear decode step on an RTX PRO 6000), Grok 5 Max spent its first 16 minutes microbenchmarking, caught its own arithmetic errors, discovered algebraic fusion of router and attention-output weights, and reached <strong>38.82x speedup in 76 minutes</strong> (#2 overall). However, it stopped early when it judged the remaining 5–10% headroom required invasive restructuring. Explicitly tell it to keep pushing when you want deeper architectural rewrites — <a href="https://x.com/elonmusk/status/2139333995527860708" target="_blank" rel="noopener">@elonmusk ↗</a> noted: <em>"Grok 5 will improve if you push it further."</em></li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Frame-budget &amp; GPU profiling prompts</h3>
+<article class="g5-card" data-topic="perf-prompts">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/fatih" target="_blank" rel="noopener">@fatih ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://github.com/fatih/grok-5-gamedev/blob/main/tricks/performance.md" target="_blank" rel="noopener">fatih/grok-5-gamedev: Performance ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Separate fixed GPU cost from per-pixel cost before tuning.</strong> Before lowering resolution or optimizing shaders, ask Grok 5 to profile at multiple resolutions and toggle features one by one (template from <code>tricks/performance.md</code>):<pre class="g-code"><code>The game runs at &lt;fps&gt; on &lt;hardware&gt; and must hold 60 fps. Measure GPU frame
+time at two or more resolutions in the same scenes. Split it into a fixed
+part and a cost per million pixels. Then switch off one feature at a time
+(shadows, lights, fog, post-processing) and report what each costs.
+Propose a frame budget per system.</code></pre></li>
+<li class="g5-tip"><strong>Pair GPU-less cloud agents with hourly real-hardware benchmarks.</strong> Cloud builder agents without GPUs can still drive Ultora from 12 fps to a steady 60 fps by tracking draw calls, triangles, lights, and shader variants on every round while running a short real-hardware benchmark roughly once per hour.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="coding-agents" data-topic="coding-agents">
+  <h2>Multi-agent &amp; Grok Build workflows</h2>
+  <p class="g-detail">Patterns for running parallel Grok 5 agents, blind evaluation loops, and recursive self-improvement.</p>
+<div class="g5-sub">
+  <h3>Grok Build Projects &amp; daily-driver swarms</h3>
+<article class="g5-card" data-topic="coding-agents">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto ↗</a></span>
+    <span class="g5-date">Dec 31, 2026</span>
+    <span class="g5-src"><a href="https://x.com/poteto/status/2138741377047372157" target="_blank" rel="noopener">Switching daily driver &amp; swarms to Grok 5 ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Use Grok 5 for both single-agent coding and large parallel swarms.</strong> After running private project evals, @poteto switched both daily-driver coding and large agent swarms from Claude and Gemini 4 Neon to Grok 5, highlighting its communication clarity, coding quality, and ability to handle ambitious 100x-speedup prompts.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="coding-agents">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/fatih" target="_blank" rel="noopener">@fatih ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://x.com/fatih/status/2139114793462042711" target="_blank" rel="noopener">Grok Build + Projects tip ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Pair Grok 5 with Grok Build Projects.</strong> Grok 5 pairs especially well with <strong>@Build Projects</strong> for coordinating multi-agent work across a shared codebase.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Hill-climbing rounds, critics &amp; blind voting</h3>
+<article class="g5-card" data-topic="coding-agents">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/fatih" target="_blank" rel="noopener">@fatih ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://github.com/fatih/grok-5-gamedev" target="_blank" rel="noopener">fatih/grok-5-gamedev (61 prompt templates) ↗</a> · <a href="https://x.com/fatih/status/2138972395935264816" target="_blank" rel="noopener">Announcement post ↗</a> · <a href="https://github.com/fatih/grok-5-gamedev/blob/main/method/hill-climbing.md" target="_blank" rel="noopener">Hill climbing method ↗</a> · <a href="https://github.com/fatih/grok-5-gamedev/tree/main/prompts" target="_blank" rel="noopener">Prompt templates ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Run 30–90 minute hill-climbing rounds behind feature switches.</strong> Do not chase a single mega-prompt. Split the project into systems with parallel agents (30+ worked in parallel on Ultora). Each round: read notes/critiques, pick the highest-impact fix, build it behind a switch, capture in-game screenshots, and keep it only if it beats the baseline.</li>
+<li class="g5-tip"><strong>Gate merges with fresh critic agents and blind A/B votes.</strong> Have a fresh <strong>critic</strong> agent review changes, or have a separate <strong>vote runner</strong> capture shuffled before/after pairs for three or more fresh <strong>judge</strong> agents to vote on blindly. Record both wins and losses.</li>
+<li class="g5-tip"><strong>Keep one goal per round and split bundled changes.</strong> Stop after a near miss and one revision. Screen a mild and a strong candidate before committing (the middle often wins). Give each part of a multi-part change its own switch so winning pieces aren't dragged down by losing ones (a bundle of 11 attack changes lost 23–29 even though one attack inside it consistently won).</li>
+<li class="g5-tip"><strong>Maintain a shared taste file and run periodic drift checks.</strong> Give every agent a shared <code>taste.md</code> capturing lasting owner feedback, vote outcomes, and judging pitfalls, and run a <code>drift-check</code> agent every few rounds comparing the current build against the starting build.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Recursive self-improvement (RSI) &amp; studio swarms</h3>
+<article class="g5-card" data-topic="coding-agents">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/yunta_tsai" target="_blank" rel="noopener">@yunta_tsai ↗</a></span>
+    <span class="g5-date">Jan 1–2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/yunta_tsai/status/2139259381237834036" target="_blank" rel="noopener">RSI ARPG self-play loop ↗</a> · <a href="https://x.com/yunta_tsai/status/2139119350787301627" target="_blank" rel="noopener">9-hour self-play + multiplayer ↗</a> · <a href="https://x.com/yunta_tsai/status/2139364821976121716" target="_blank" rel="noopener">Vanilla Grok Build reply ↗</a> · <a href="https://x.com/yunta_tsai/status/2139268348089389567" target="_blank" rel="noopener">Self-implemented telemetry ↗</a> · <a href="https://x.com/yunta_tsai/status/2139393256941089071" target="_blank" rel="noopener">4GB memory cap reply ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Wire telemetry + player feedback into a vanilla Grok Build RSI loop.</strong> With no custom harness — just vanilla <strong>Grok @Build</strong> — Grok 5 self-played an ARPG for 9 hours, implemented its own telemetry, and ran a continuous overnight improvement loop driven by 400+ hours of real player sessions to ship multiplayer, Torment mode, mobile support, and desktop-to-mobile hero transfers.</li>
+<li class="g5-tip"><strong>Constrain agent memory budgets to force frugal code.</strong> Capping the build agent at <strong>4 GB RAM</strong> (before OOM) and targeting modest client hardware still produced a polished browser ARPG with an auto-detail mode for phones.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="coding-agents">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/RayFernando1337" target="_blank" rel="noopener">@RayFernando1337 ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/RayFernando1337/status/2139267321525072370" target="_blank" rel="noopener">175-agent game studio swarm ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Organize large swarms by studio department and filter external motion data.</strong> Split 175 parallel Grok 5 agents into specialized departments (Art, World, Heroes, Motion, Gameplay, Cinematics, Sound, Engine) over a 5-hour session. For combat animations, agents sourced karate videos and used Nvidia Gem-X to extract 3D motion from 600+ candidate moments across 11.6 minutes of footage, filtering down to 22 usable moves.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="prompting-multimodal" data-topic="prompting-multimodal">
+  <h2>Prompting patterns &amp; multimodal inputs</h2>
+  <p class="g-detail">Practical ways to steer Grok 5 with visual references, crisp intent, and cross-model reviews.</p>
+<div class="g5-sub">
+  <h3>Visual &amp; style prompting</h3>
+<article class="g5-card" data-topic="prompting-multimodal">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/EvanLuthra" target="_blank" rel="noopener">@EvanLuthra ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/EvanLuthra/status/2139333782004228186" target="_blank" rel="noopener">5 Grok 5 mistakes post ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Drop in a short video instead of a 500-word description.</strong> Upload a short reference clip and ask Grok 5 to match the look and gameplay rather than trying to describe visual feel and mechanics in prose.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="prompting-multimodal">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/fatih" target="_blank" rel="noopener">@fatih ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/fatih/status/2139357539217416434" target="_blank" rel="noopener">Baroque lighting reply ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Use concise art-historical and photography cues for lighting.</strong> Specific aesthetic anchors like asking for a <strong>"Baroque style feeling"</strong> and photography-informed lighting give Grok 5 strong visual direction without long style specs.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Autonomous intent &amp; code auditing</h3>
+<article class="g5-card" data-topic="prompting-multimodal">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/elliotarledge" target="_blank" rel="noopener">@elliotarledge ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/elliotarledge/status/2139258581077918070" target="_blank" rel="noopener">KernelBench-Mega &amp; model feel notes ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Give Grok 5 broader tools and context so it can run without babysitting.</strong> Grok 5's intent understanding jumps straight to root causes and takes the obvious next action (searching, testing) without needing constant "yeah do that" confirmation, pausing mainly when it genuinely needs compute or resources.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="prompting-multimodal">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/Albrizio" target="_blank" rel="noopener">@Albrizio ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/Albrizio/status/2139319740732436991" target="_blank" rel="noopener">Medium-effort bug hunt report ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Run Grok 5 (even at Medium effort) as a deep bug hunter on existing code.</strong> On Medium effort alone, Grok 5 surfaced bugs in heavily audited projects and proposed meaningful operational simplifications — thorough enough that Claude rarely offered additional fixes when asked for a second opinion.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="engineering-policy" data-topic="engineering-policy">
+  <h2>Engineering strengths &amp; usage terms</h2>
+  <p class="g-detail">Where Grok 5's training shines in hard engineering, security, and science — plus what its terms allow.</p>
+<div class="g5-sub">
+  <h3>Hard engineering, embedded &amp; security work</h3>
+<article class="g5-card" data-topic="engineering-policy">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/SpaceXSI" target="_blank" rel="noopener">SpaceX Super Intelligence ↗</a></span>
+    <span class="g5-date">Dec 31, 2026</span>
+    <span class="g5-src"><a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">Introducing Grok 5 ↗</a> · <a href="https://x.com/SpaceXSI/status/2138737896547057845" target="_blank" rel="noopener">Cyber &amp; bio research post ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Use Grok 5 for physics, embedded systems, and multi-ECU firmware.</strong> Trained as a 1.8T-parameter looped transformer on 100T tokens, Grok 5 scores <strong>94.8% at High</strong> on SpaceX Starship GNC (up from Grok 4.7's 33.1%, using fewer tokens: 122k vs 191k) and sets a record on <strong>TeslaBench (85.3%)</strong> covering CAN, UDS, Ethernet, and real-time vehicle simulation inside large production codebases.</li>
+<li class="g5-tip"><strong>Use it for defensive security audits and legitimate bio/cyber research.</strong> Grok 5 is tuned to hold firm against serious harm without falsely refusing legitimate cybersecurity and biomedical research (scoring <strong>54.2% pass@1 on CathedralBench</strong> hard subset, up from 29.0% on Grok 4.7), making it effective for codebase vulnerability audits and root-cause patching.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Using Grok 5 to build AI/SI products</h3>
+<article class="g5-card" data-topic="engineering-policy">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/SpaceXSI" target="_blank" rel="noopener">@SpaceXSI ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/SpaceXSI/status/2139165034978718117" target="_blank" rel="noopener">Clarified AI/SI terms ↗</a> · <a href="https://x.com/elonmusk/status/2138751939575746665" target="_blank" rel="noopener">@elonmusk post ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Grok 5 is permitted for building your own AI models and products.</strong> SpaceXSI explicitly allows using Grok models in the Grok app, Grok Build, and the API to build your own AI/SI models and products (Grok 5 leads FrontierRSI v1.2 at 83.44). Two restrictions stay in force: <strong>no distilling or extracting SpaceXSI models</strong>, and the no-competing-products restriction still applies to <strong>Grok Bot</strong> and <strong>third-party models</strong>.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="examples-demos" data-topic="examples-demos">
+  <h2>Example builds, 3D worlds &amp; demos</h2>
+  <p class="g-detail">Concrete projects people shipped with Grok 5 in its first 72 hours — showing what is achievable and how they built it.</p>
+<div class="g5-sub">
+  <h3>Zero-dependency WebGPU/WebGL 3D engines</h3>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto ↗</a></span>
+    <span class="g5-date">Dec 31, 2026 – Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://github.com/poteto/grok-5-aaa-experiments" target="_blank" rel="noopener">poteto/grok-5-aaa-experiments ↗</a> · <a href="https://x.com/poteto/status/2138743424945881331" target="_blank" rel="noopener">3D scenes thread ↗</a> · <a href="https://maple-pebble-kite.potetos.workers.dev/" target="_blank" rel="noopener">Live browser gallery ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>10 custom-engine 60+ fps 3D scenes with zero 3D libraries.</strong> Each scene wrote its own tailored JavaScript + shader WebGPU engine (plus one WebAssembly physics module; Watchmaker uses WebGL 2) with zero dependencies — including path-traced bounce light, canopy scattering, per-shot shadow maps, FFT ocean waves, and multi-frame temporal resolve.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/tetsuoai" target="_blank" rel="noopener">@tetsuoai ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://x.com/tetsuoai/status/2138943366410703256" target="_blank" rel="noopener">Canadian Rockies WebGPU bush plane ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Real-lidar WebGPU flight sim at 120+ fps in plain JavaScript.</strong> Built in a few hours with zero dependencies: shaped the Jasper valley from real lidar, generated ~450,000 trees, ray-traced bounce light, floatplane flight physics, water spray, and procedural sound running live in Chrome at 120+ fps.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/_MaxBlade" target="_blank" rel="noopener">@_MaxBlade ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://x.com/_MaxBlade/status/2139032396557115703" target="_blank" rel="noopener">300+ fps browser game live on stream ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>No-engine browser game built live in a couple of hours.</strong> Built an entire browser game live on stream with no game engine that ran at 300+ fps on viewers' discrete GPUs.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>One-shot games &amp; procedural benchmarks</h3>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/DeryaTR_" target="_blank" rel="noopener">@DeryaTR_ ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/DeryaTR_/status/2139376668238360666" target="_blank" rel="noopener">Sub-1MB Doom-style browser game ↗</a> · <a href="https://x.com/elonmusk/status/2139400229187150200" target="_blank" rel="noopener">@elonmusk on file size ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>One-shot browser FPS under 1 MB.</strong> Generated a 4-mission Doom-style browser shooter with 9 weapons, 11 demons, and a boss in one shot at under 1 MB total — small procedural payloads download fast and run on phones.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/KinGao476942" target="_blank" rel="noopener">@KinGao476942 ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/KinGao476942/status/2139337736582832517" target="_blank" rel="noopener">One-shot playable 3D pelican game ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>One-shot 3D pelican-on-a-bicycle cinematic + playable game.</strong> From a single prompt with zero iteration and zero external textures, models, or audio, Grok 5 delivered both a cinematic sequence and a playable 3D game (WASD to pedal, F to fly, C to catch fish) with procedural feathers, water ripples, and synthesized sound.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/chetaslua" target="_blank" rel="noopener">@chetaslua ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://x.com/chetaslua/status/2138861486630130004" target="_blank" rel="noopener">3D Blender pelican in pure code ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Pure-code 3D Blender scene generation.</strong> Adapted a 2D Claude pelican-on-a-bike prompt into a 3D Blender script generated entirely in code with no external image, 3D, or voice assets.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Full-scale simulations, novel adaptations &amp; hardware sims</h3>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/GeoffreyHuntley" target="_blank" rel="noopener">@GeoffreyHuntley ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/GeoffreyHuntley/status/2139346493731684450" target="_blank" rel="noopener">Foundation (48 chapters, voiced + co-op) ↗</a> · <a href="https://x.com/GeoffreyHuntley/status/2139351997484806571" target="_blank" rel="noopener">House of Leaves ↗</a> · <a href="https://x.com/GeoffreyHuntley/status/2139362981062611174" target="_blank" rel="noopener">The Left Hand of Darkness ↗</a> · <a href="https://x.com/GeoffreyHuntley/status/2139377566821847341" target="_blank" rel="noopener">Electric Sheep FPS ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Full-novel voiced browser games with live co-op on Grok 5 Max.</strong> Built playable, fully voiced browser adaptations of complete sci-fi novels on Grok 5 Max — including Asimov's <em>Foundation</em> (all 48 chapters, 180-sector self-running galaxy, 6-player co-op), <em>House of Leaves</em> (30 chapters, 8 bosses), <em>The Left Hand of Darkness</em> (20 chapters), and <em>Electric Sheep</em> (22-chapter FPS).</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/mattshumer_" target="_blank" rel="noopener">@mattshumer_ ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/mattshumer_/status/2139241920048058639" target="_blank" rel="noopener">Browser console from electrons to machine code ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Full-stack hardware-to-game simulation in the browser.</strong> Built a browser game console simulated from electrons through logic gates to a custom CPU/GPU running a military shooter as real machine code.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/JasonBud" target="_blank" rel="noopener">@JasonBud ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/JasonBud/status/2139372933940121857" target="_blank" rel="noopener">New York simulation with easter eggs ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Open-world city simulation expanded with one follow-up prompt.</strong> Asking Grok 5 to add "a few easter eggs" to a New York simulation produced competitive chess in Washington Square Park, Central Park Zoo exhibits, comedy and Broadway shows, museum art, street racing, and train, golf, and flight sims.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="examples-demos">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/DannyLimanseta" target="_blank" rel="noopener">@DannyLimanseta ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/DannyLimanseta/status/2139356107546239260" target="_blank" rel="noopener">Dark Souls-inspired FPS in Kaigen3D ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Multi-day 3D action game testing verticality and rigging.</strong> Built a Dark Souls-inspired first-person action game in ~2 days using Grok 5 inside Kaigen3D to test looping level layouts, verticality, secret paths, and character/creature rigging.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="comparisons" data-topic="comparisons">
+  <h2>Comparisons &amp; model routing</h2>
+  <p class="g-detail">Concrete benchmark splits and hands-on impressions comparing Grok 5 against Claude Opus 5.6, GPT-6.3 Astra, and Gemini 4 Neon.</p>
+<div class="g5-sub">
+  <h3>Which model to pick for which job</h3>
+<article class="g5-card" data-topic="comparisons">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/DamiDefi" target="_blank" rel="noopener">@DamiDefi ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/DamiDefi/status/2139289556365214187" target="_blank" rel="noopener">Model-by-job split ↗</a> · <a href="https://spacexsi.com/news/grok-5" target="_blank" rel="noopener">SpaceXSI benchmark table ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Pick Grok 5 for long-horizon coding, agent runs, and cost efficiency.</strong> Grok 5 Beta leads long software engineering runs (<strong>SWE-Marathon v1.2: 85.0%</strong>), <strong>TeslaBench (85.3%)</strong>, <strong>APEX-Agents (84.0%)</strong>, and <strong>AA-Briefcase (1822 Elo)</strong> while costing a fraction per task (CodeBench 4.1: <strong>$4.27</strong> vs Opus 5.6's $15.62; AA-Briefcase: <strong>$7.93</strong> vs Opus 5.6's $22.29 and GPT-6.3 Astra's $17.58).</li>
+<li class="g5-tip"><strong>Keep Claude Opus 5.6, GPT-6.3 Astra &amp; Gemini 4 Neon for their niches.</strong> <strong>Claude Opus 5.6</strong> still leads Terminal-Bench 4.1 (73.7% vs 67.7%), DeepFinance (77.6% vs 63.1%), Harvey LAB 2.0 (2219 vs 2186), and overall AA Intelligence Index (65 vs 60). <strong>GPT-6.3 Astra</strong> edges CodeBench 4.1 (67.7% vs 67.5%) and terminal science. <strong>Gemini 4 Neon</strong> ties Grok 5 on OfficeQA Pro V2 (78.9%), though Grok 5 costs ~40% less per task ($3.13 vs ~$5).</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="comparisons">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/XFreeze" target="_blank" rel="noopener">@XFreeze ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/XFreeze/status/2139339781280817184" target="_blank" rel="noopener">BenchAudit True Index #1 ↗</a> · <a href="https://x.com/imrsinghh/status/2139216144104063157" target="_blank" rel="noopener">@imrsinghh SWE-Marathon #1 ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Strong generalization on private, contamination-resistant evals.</strong> Grok 5 debuted at <strong>#1 on the BenchAudit True Index (78.0)</strong> — a suite of private, refreshed evaluations built to reduce contamination — and #1 on Abundant's <strong>SWE-Marathon v1.2 (85.0% Pass@1</strong> vs GPT-6.3 Astra 81.7% and Claude Opus 5.5 72.5%).</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Hands-on speed, reliability &amp; model feel</h3>
+<article class="g5-card" data-topic="comparisons">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/TimSweeneyEpic" target="_blank" rel="noopener">@TimSweeneyEpic ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/TimSweeneyEpic/status/2139176558183293074" target="_blank" rel="noopener">First-hand comparison ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Opus 5.6 / Astra 6.3-class intelligence at roughly 3x the speed.</strong> Faster and noticeably more reliable than Gemini 4 Neon, explains high-level reasoning concisely instead of dumping raw equations, and matches Opus 5.6 and Astra 6.3 in perceived intelligence at roughly <strong>3x their speed</strong>.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="comparisons">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/jsnnsa" target="_blank" rel="noopener">@jsnnsa ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/jsnnsa/status/2139336483412578321" target="_blank" rel="noopener">Model quality verdict ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Strong day-to-day feel beyond raw benchmark numbers.</strong> Called Grok 5 the first non-Anthropic model since GPT-4 to feel genuinely "good" in practice rather than merely capable on paper.</li>
+  </ul>
+</article>
+</div>
+</section>
+<section class="g5-topic" id="gotchas-limits" data-topic="gotchas-limits">
+  <h2>Gotchas &amp; limits</h2>
+  <p class="g-detail">Known edge cases, tradeoffs, and failure modes reported by early users and evaluators.</p>
+<div class="g5-sub">
+  <h3>Evaluation &amp; behavioral tradeoffs</h3>
+<article class="g5-card" data-topic="gotchas-limits">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/ArtificialAnlys" target="_blank" rel="noopener">@ArtificialAnlys ↗</a></span>
+    <span class="g5-date">Dec 31, 2026 – Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/ArtificialAnlys/status/2139211264199205243" target="_blank" rel="noopener">AA-Omniscience hallucination vs accuracy ↗</a> · <a href="https://x.com/ArtificialAnlys/status/2138740985496502608" target="_blank" rel="noopener">PersonalityBench &amp; Omniscience ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Max effort cuts hallucinations sharply, but also lowers recall/accuracy.</strong> On AA-Omniscience v1.1, Grok 5 Max achieves one of the lowest hallucination rates of any frontier model (<strong>6% vs 23% at Low</strong>), but also records <strong>lower Accuracy than Low (49% vs 55%)</strong> because it abstains more conservatively when uncertain.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="gotchas-limits">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/elliotarledge" target="_blank" rel="noopener">@elliotarledge ↗</a></span>
+    <span class="g5-date">Jan 2, 2027</span>
+    <span class="g5-src"><a href="https://x.com/elliotarledge/status/2139412759448264877" target="_blank" rel="noopener">Verbosity &amp; early-stopping notes ↗</a> · <a href="https://x.com/elliotarledge/status/2139258581077918070" target="_blank" rel="noopener">Early stopping on KernelBench-Mega ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Can be overly verbose in casual chat.</strong> High informativeness (82nd percentile on AA-PersonalityBench) can make casual answers feel long and dense; explicitly ask for brief, punchy responses when you don't want a thorough writeup.</li>
+<li class="g5-tip"><strong>Stops early on invasive optimizations unless pushed.</strong> Unlike Claude Opus 5.6 (which kept refactoring for 20.5 hours to reach 64.22x on KernelBench-Mega), Grok 5 stopped at 76 minutes (38.82x) once remaining gains looked invasive. Re-prompt explicitly if you want it to keep digging.</li>
+  </ul>
+</article>
+</div>
+<div class="g5-sub">
+  <h3>Cost &amp; hardware gotchas</h3>
+<article class="g5-card" data-topic="gotchas-limits">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/Joshua_WD" target="_blank" rel="noopener">@Joshua_WD ↗</a></span>
+    <span class="g5-date">Dec 31, 2026</span>
+    <span class="g5-src"><a href="https://x.com/Joshua_WD/status/2138771782634963216" target="_blank" rel="noopener">256K API billing cliff ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Don't accidentally drift past 256K tokens in an agent loop.</strong> Hitting 256K context doubles the price of every token in that API call — add a hard compaction or session-reset threshold below 256K in automated agent loops.</li>
+  </ul>
+</article>
+<article class="g5-card" data-topic="gotchas-limits">
+  <header class="g5-card-head">
+    <span class="g5-author"><a href="https://x.com/poteto" target="_blank" rel="noopener">@poteto ↗</a></span>
+    <span class="g5-date">Jan 1, 2027</span>
+    <span class="g5-src"><a href="https://github.com/poteto/grok-5-aaa-experiments" target="_blank" rel="noopener">poteto/grok-5-aaa-experiments README ↗</a> · <a href="https://x.com/yunta_tsai/status/2139394652583379184" target="_blank" rel="noopener">@yunta_tsai mobile auto-detail ↗</a></span>
+  </header>
+  <ul class="g-lessons g5-tips">
+<li class="g5-tip"><strong>Budget RAM and fallback modes for generated WebGPU scenes.</strong> Ambitious zero-dependency WebGPU scenes can take 15–50 seconds on first load and consume <strong>2–9 GB of browser memory</strong> (16 GB RAM recommended), and may fail on weaker GPUs or non-Chrome browsers. Ship an auto-detail setting or recorded fallback for mobile and low-spec clients.</li>
+  </ul>
+</article>
+</div>
+</section>
+
+<script>
+(function(){
+  var q = document.getElementById('g5-q');
+  var clearBtn = document.getElementById('g5-clear');
+  var countEl = document.getElementById('g5-count');
+  var emptyEl = document.getElementById('g5-empty');
+  var pills = Array.prototype.slice.call(document.querySelectorAll('#g5-pills .g5-pill'));
+  var topics = Array.prototype.slice.call(document.querySelectorAll('.g5-topic'));
+  var activeTopic = 'all';
+
+  function apply(){
+    var term = (q.value || '').trim().toLowerCase();
+    var terms = term ? term.split(/\s+/) : [];
+    var visTips = 0;
+    topics.forEach(function(sec){
+      var tId = sec.getAttribute('data-topic');
+      var topicOk = (activeTopic === 'all' || activeTopic === tId);
+      var secVis = 0;
+      var subs = sec.querySelectorAll('.g5-sub');
+      subs.forEach(function(sub){
+        var subVis = 0;
+        var cards = sub.querySelectorAll('.g5-card');
+        cards.forEach(function(card){
+          var headText = (card.querySelector('.g5-card-head').textContent || '').toLowerCase();
+          var tips = card.querySelectorAll('.g5-tip');
+          var cardVis = 0;
+          tips.forEach(function(li){
+            var txt = headText + ' ' + (li.textContent || '').toLowerCase();
+            var match = topicOk && terms.every(function(w){ return txt.indexOf(w) !== -1; });
+            li.style.display = match ? '' : 'none';
+            if(match){ cardVis++; visTips++; }
+          });
+          card.style.display = cardVis ? '' : 'none';
+          if(cardVis) subVis++;
+        });
+        sub.style.display = subVis ? '' : 'none';
+        if(subVis) secVis++;
+      });
+      sec.style.display = secVis ? '' : 'none';
+    });
+    countEl.textContent = (term || activeTopic !== 'all')
+      ? ('Showing ' + visTips + ' of 51 tips')
+      : ('Showing all 51 tips');
+    emptyEl.style.display = visTips ? 'none' : 'block';
+  }
+
+  q.addEventListener('input', apply);
+  clearBtn.addEventListener('click', function(){
+    q.value = '';
+    activeTopic = 'all';
+    pills.forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-topic') === 'all'); });
+    apply();
+    q.focus();
+  });
+  pills.forEach(function(p){
+    p.addEventListener('click', function(ev){
+      ev.preventDefault();
+      activeTopic = p.getAttribute('data-topic');
+      pills.forEach(function(x){ x.classList.toggle('active', x === p); });
+      apply();
+    });
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === '/' && document.activeElement !== q && !ev.ctrlKey && !ev.metaKey && !ev.altKey){
+      ev.preventDefault();
+      q.focus();
+    }
+  });
+})();
+</script>
+</div>

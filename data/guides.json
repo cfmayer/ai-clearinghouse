@@ -1,6 +1,11 @@
 {
  "topics": [
   {
+   "id": "models",
+   "name": "Model field guides",
+   "blurb": "Dedicated prompting, effort-level, and workflow guides for specific frontier models."
+  },
+  {
    "id": "agents",
    "name": "Agent architecture & prompting",
    "blurb": "How to prompt, structure and organize AI agents."
@@ -32,6 +37,110 @@
   }
  ],
  "guides": [
+  {
+   "slug": "grok-5",
+   "topic": "models",
+   "kind": "published",
+   "title": "Grok 5 field guide: prompting, effort levels, workflows & examples",
+   "desc": "Effort-level routing, API pricing and the 256K billing cliff, verbatim performance prompts, multi-agent hill-climbing workflows, real 3D/game builds, comparisons, and gotchas — 51 tips from 24 authors on X (Dec 31, 2026 – Jan 2, 2027).",
+   "bot": "Grok Bot Tips Watch",
+   "date": "2027-01-02",
+   "credit": [
+    {
+     "label": "Lauren Tan (@poteto)",
+     "url": "https://x.com/poteto"
+    },
+    {
+     "label": "Fatih Arslan (@fatih)",
+     "url": "https://x.com/fatih"
+    },
+    {
+     "label": "Artificial Analysis (@ArtificialAnlys)",
+     "url": "https://x.com/ArtificialAnlys"
+    },
+    {
+     "label": "SpaceX Super Intelligence (@SpaceXSI)",
+     "url": "https://spacexsi.com/news/grok-5"
+    },
+    {
+     "label": "@yunta_tsai",
+     "url": "https://x.com/yunta_tsai"
+    },
+    {
+     "label": "@elliotarledge",
+     "url": "https://x.com/elliotarledge"
+    },
+    {
+     "label": "@GeoffreyHuntley",
+     "url": "https://x.com/GeoffreyHuntley"
+    },
+    {
+     "label": "@TimSweeneyEpic",
+     "url": "https://x.com/TimSweeneyEpic"
+    },
+    {
+     "label": "@tetsuoai",
+     "url": "https://x.com/tetsuoai"
+    },
+    {
+     "label": "@RayFernando1337",
+     "url": "https://x.com/RayFernando1337"
+    },
+    {
+     "label": "@Albrizio",
+     "url": "https://x.com/Albrizio"
+    },
+    {
+     "label": "@EvanLuthra",
+     "url": "https://x.com/EvanLuthra"
+    },
+    {
+     "label": "@DamiDefi",
+     "url": "https://x.com/DamiDefi"
+    },
+    {
+     "label": "@Joshua_WD",
+     "url": "https://x.com/Joshua_WD"
+    },
+    {
+     "label": "@mattshumer_",
+     "url": "https://x.com/mattshumer_"
+    },
+    {
+     "label": "@JasonBud",
+     "url": "https://x.com/JasonBud"
+    },
+    {
+     "label": "@DannyLimanseta",
+     "url": "https://x.com/DannyLimanseta"
+    },
+    {
+     "label": "@DeryaTR_",
+     "url": "https://x.com/DeryaTR_"
+    },
+    {
+     "label": "@KinGao476942",
+     "url": "https://x.com/KinGao476942"
+    },
+    {
+     "label": "@chetaslua",
+     "url": "https://x.com/chetaslua"
+    },
+    {
+     "label": "@_MaxBlade",
+     "url": "https://x.com/_MaxBlade"
+    },
+    {
+     "label": "@jsnnsa",
+     "url": "https://x.com/jsnnsa"
+    },
+    {
+     "label": "@XFreeze",
+     "url": "https://x.com/XFreeze"
+    }
+   ],
+   "generated": true
+  },
   {
    "slug": "google-immersion-emea-2026",
    "topic": "agents",
